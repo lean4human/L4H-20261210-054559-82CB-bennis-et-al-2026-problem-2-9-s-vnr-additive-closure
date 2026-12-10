@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton submonoid is permitted. If zero belongs to S then a times zero is in S and zero supplies the regularity multiplier for every a. The zero ring falls within this case.",
+      "clause": "ambient-ring-and-submonoid",
+      "conclusion": "Each fixed pair R and S gets its own equivalence, so both universal pair tests use the same ambient ring and submonoid.",
+      "definitions": "CommRing encodes commutative unital ring structure. Submonoid encodes a carrier containing one and closed under multiplication in that ring.",
+      "dependencies": "The frozen target imports Mathlib.Algebra.Ring.Subring.Defs for the ambient algebraic structures and standard operations.",
+      "hypotheses": "The paper fixes a commutative ring with identity and a multiplicative subset in its introduction. The frozen manuscript states the identity condition explicitly.",
+      "nonvacuity": "The integers with S equal to the singleton containing one give a nontrivial allowed pair R and S.",
+      "quantifiers": "The outer binders quantify over an arbitrary ring type with a commutative ring structure and then over each multiplicative submonoid of that ring.",
+      "scope_and_credit": "The ambient convention comes from the introduction and Definition 2.1 of Bennis, Bouziri, Kumar, and Singh. The paragraph before Proposition 2.19 explicitly allows projected multiplicative subsets containing zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One has witness one for any submonoid. Zero is S-invertible exactly when zero belongs to S.",
+      "clause": "relative-invertibility",
+      "conclusion": "SUnit is the premise for each summand on the right side of the equivalence. The sum is tested for relative regularity.",
+      "definitions": "Definition 2.1(1) uses membership of a times b in S. Its alternate wording takes the element s of S to be that product, yielding the same predicate.",
+      "dependencies": "The definition uses ring multiplication and the membership relation on a Mathlib Submonoid.",
+      "hypotheses": "The quantified multiplier b is a ring element, and only the product a times b is required to belong to the chosen submonoid.",
+      "nonvacuity": "At S equal to the singleton containing one in the integers, the elements one and minus one satisfy the predicate with their respective inverses.",
+      "quantifiers": "For each fixed a in R, the predicate quantifies existentially over its own multiplier b in R. Each input of the pair test receives its own witness.",
+      "scope_and_credit": "Relative invertibility follows Bennis, Bouziri, Kumar, and Singh, Definition 2.1(1), page 2. Remark 2.2(4) places these elements inside the regular set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is regular using witnesses s equal to one and b equal to zero. One is regular using one for both witnesses.",
+      "clause": "relative-von-neumann-regularity",
+      "conclusion": "SVNR defines membership for both inputs of additive closure and for the sum in each of the two pair conditions.",
+      "definitions": "The set S-vnr(R) is the carrier defined by SVNR. The condition s times a equals the square of a times b is exactly Definition 2.1(2).",
+      "dependencies": "The equality uses the ring square a to the power two and multiplication in R with its usual operations.",
+      "hypotheses": "The multiplier s must lie in S, and the coefficient b ranges over R. Both are linked to the element whose membership is tested.",
+      "nonvacuity": "With S equal to the singleton containing one in the integers, two fails the regularity equation because two is not a multiple of four.",
+      "quantifiers": "For each element a, there exist a ring element s in S and a ring element b satisfying the witness equation.",
+      "scope_and_credit": "The witness equation and carrier notation are from Definition 2.1(2) and the notation immediately following Definition 2.1 on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A common witness may occur for some submonoids, such as the singleton containing one, and the existential definition covers this case.",
+      "clause": "elementwise-witness",
+      "conclusion": "The resulting closure assertion tests the whole relative regular set using the elementwise witness formula.",
+      "definitions": "Definition 2.1 distinguishes membership in S-vnr(R) from membership with respect to a fixed s in the notation that follows.",
+      "dependencies": "The order of the predicate arguments and the local existentials fixes the witness scope in Target.lean.",
+      "hypotheses": "Each instance of SVNR uses membership in the same chosen S. Its multiplier and ring coefficient may vary from element to element.",
+      "nonvacuity": "The witnesses for zero and one can both use the submonoid identity, with ring coefficients zero and one respectively.",
+      "quantifiers": "The existential binder for s is inside SVNR, so it occurs after the choice of an input or sum in either universal pair test.",
+      "scope_and_credit": "This is the elementwise notion in Definition 2.1(2). The paper introduces fixed-s notation separately on page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated summands are included. The condition has its stated scope even when two lacks an S-inverse, including rings of characteristic two.",
+      "clause": "additive-closure-criterion",
+      "conclusion": "The biconditional asserts necessity and sufficiency for additive closure. Remark 2.2(4) gives the inclusion behind necessity and the fixed upstream declaration covers both implications.",
+      "definitions": "The left side tests membership in SVNR for both inputs and their sum. The right side tests SUnit for the inputs and SVNR for their sum.",
+      "dependencies": "The target uses the two local predicates and ordinary ring addition. The solution imports the fixed declaration whose statement expands to the same equivalent pair tests.",
+      "hypotheses": "Each pair condition requires both input hypotheses. The outer assumptions are the ambient commutative unital ring and its multiplicative submonoid.",
+      "nonvacuity": "Over the integers with S equal to the singleton containing one, the pair of ones yields a nonregular sum and both tests fail. Over a field with the same choice of S, every element is regular and both tests hold.",
+      "quantifiers": "For each R and S, each side quantifies over all ordered pairs in R. Each pair can use equal inputs, and witnesses are chosen inside the predicates.",
+      "scope_and_credit": "Problem 2.9 asks for a characterization on page 8. The authors give the restricted four-summand test in Theorem 2.16. TrureTuring supplies the unrestricted two-summand characterization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The preexisting closure properties use the submonoid identity and multiplication and hold in the zero ring as well.",
+      "clause": "equivalent-subring-formulation",
+      "conclusion": "The Lean left side is precisely the remaining addition condition. Subring addition gives that condition back, so the two formulations are equivalent.",
+      "definitions": "A unital subring contains zero and one and is closed under addition, negation, and multiplication. The regular carrier already satisfies the other four requirements.",
+      "dependencies": "The paper uses Proposition 2.6(4) in the proof of Theorem 2.16 to reduce the subring condition to addition closure. The same fixed upstream file records the companion subring theorem.",
+      "hypotheses": "The regularity witnesses give zero, one, and negation closure. Proposition 2.6(4) supplies multiplication closure using the submonoid property.",
+      "nonvacuity": "The regular carrier contains both distinguished ring constants, and in the integer example its failure of addition rules out a subring.",
+      "quantifiers": "The subring formulation uses the same fixed R and S and the entire carrier of regular elements.",
+      "scope_and_credit": "The second sentence of Problem 2.9 explicitly restates the additive closure question as a subring question. The Lean target follows its first formulation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "985699f6413f294b2717cdf6b74c147448df7189c8d866ae5c6ed87c11384a1e",
+  "repository": "lean4human/L4H-20261210-054559-82CB-bennis-et-al-2026-problem-2-9-s-vnr-additive-closure",
+  "reviewer_operation": "site-review-cDmGZ7quSH1boaak9S_ORbGb9Z9WaIv91iZYrfMyKoc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript states the characterization answering Problem 2.9 of arXiv:2603.18890v1 and retains its equivalent subring wording. The reviewed clauses cover the universal ring and submonoid domain, both predicates from Definition 2.1(1)–(2), the elementwise witness, both directions of the pair criterion, and the equivalence of the two original formulations. Theorem 2.14 gives necessary conditions and Theorem 2.16 gives a restricted partial answer in the paper. The cited fixed TrureTuring declaration gives the full two-summand criterion. The other questions in Sections 1 and 3 concern separate mathematical targets.",
+  "source_digest": "a5885cc4c2746404e94ca11ff4b11b36976a185d2ec00882e2c1c2dc928e0c31",
+  "target_id": "proposition"
+}
