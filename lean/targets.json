@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-054559-82CB-bennis-et-al-2026-problem-2-9-s-vnr-additive-closure",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R$ be a commutative ring with identity and $S$ a multiplicative subset of $R$ containing $1$. An element $a\\in R$ is $S$-invertible if there is a $b\\in R$ with $ab\\in S$. It is $S$-von Neumann regular if there are $s\\in S$ and $b\\in R$ with $sa=a^2b$. Write $S\\text{-vnr}(R)$ for the set of all $S$-von Neumann regular elements.\n\nProve that $S\\text{-vnr}(R)$ is closed under addition if and only if the sum of every pair of $S$-invertible elements is $S$-von Neumann regular. Equivalently, this condition characterizes when $S\\text{-vnr}(R)$ is a subring of $R$.",
+          "title": "Additive closure of S-von Neumann regular elements (Bennis–Bouziri–Kumar–Singh, Problem 2.9)",
+          "value": "The criterion reduces additive closure of the whole regular set to testing sums of pairs of S-invertible elements, over arbitrary commutative unital rings."
+        },
+        "zh": {
+          "statement": "设 $R$ 为含幺交换环，$S$ 为 $R$ 中含 $1$ 的乘法封闭子集。若存在 $b\\in R$ 使 $ab\\in S$，则称 $a\\in R$ 为 $S$-可逆元。若存在 $s\\in S$ 和 $b\\in R$ 使 $sa=a^2b$，则称 $a$ 为 $S$-冯·诺依曼正则元。用 $S\\text{-vnr}(R)$ 表示所有 $S$-冯·诺依曼正则元组成的集合。\n\n证明 $S\\text{-vnr}(R)$ 对加法封闭，当且仅当任意两个 $S$-可逆元之和都是 $S$-冯·诺依曼正则元。等价地，这一条件刻画了 $S\\text{-vnr}(R)$ 何时为 $R$ 的子环。",
+          "title": "S-冯·诺依曼正则元的加法封闭性（Bennis、Bouziri、Kumar 与 Singh 的问题 2.9）",
+          "value": "这一判据将整个正则元集合的加法封闭性归结为检验两个 S-可逆元的和，适用于任意含幺交换环。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Driss Bennis",
+          "Ayoub Bouziri",
+          "Shiv Datt Kumar",
+          "Tushar Singh"
+        ],
+        "locator": "arXiv:2603.18890v1. §2, Problem 2.9, p. 8 (printed and PDF), beginning “When is S-vnr(R) closed under addition?” Definition 2.1(1)–(2), pp. 2–3.",
+        "path": "README.md",
+        "prior_credit": "Bennis, Bouziri, Kumar, and Singh pose the question in Problem 2.9 and give a partial characterization under the hypothesis that 2 is S-invertible in Theorem 2.16. TrureTuring proves the unrestricted criterion using sums of two S-invertible elements in svnr_add_iff_sunit_pair.",
+        "revision": "94c7c335f649d8bcc074e2cf01fca2ea89759698",
+        "sha256": "a5885cc4c2746404e94ca11ff4b11b36976a185d2ec00882e2c1c2dc928e0c31"
+      },
+      "state": "preparing",
+      "target_digest": "1d6f89d1230f9f879793150f9d65b366054a49867c5a186a6314355b0303bd5c"
+    }
+  }
 }
