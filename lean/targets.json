@@ -24,6 +24,30 @@
           "value": "这一判据将整个正则元集合的加法封闭性归结为检验两个 S-可逆元的和，适用于任意含幺交换环。"
         }
       },
+      "review": {
+        "boundary_cases": "Equal summands and characteristic two are included. If zero belongs to S, zero witnesses give relative invertibility and regularity for every element, so both sides hold. This also covers the zero ring.",
+        "correspondence": {
+          "conclusion": "For each ambient pair, the whole regular carrier is additively closed exactly when all sums of two S-invertible elements are S-von Neumann regular.",
+          "correspondence": "The target binds R and S before the biconditional, defines the two element predicates by the source witness formulas, and uses a separate universally quantified pair for each side.",
+          "definitions": "Definition 2.1(1) is the existence of b with ab in S. Definition 2.1(2) is the existence of s in S and b in R with sa equal to the square of a times b.",
+          "hypotheses": "The ambient data are a commutative ring with identity and a multiplicative submonoid. The two pair tests use separate elementwise regularity or relative invertibility premises.",
+          "reviewer": "site-review-cDmGZ7quSH1boaak9S_ORbGb9Z9WaIv91iZYrfMyKoc",
+          "scope": "The criterion covers the unrestricted Problem 2.9 via its additive closure formulation. Theorem 2.14 gives a necessary condition and Theorem 2.16 gives a partial characterization with two S-invertible.",
+          "source_statement": "Problem 2.9 on page 8 of arXiv:2603.18890v1 asks when S-vnr(R) is additively closed and restates this as asking when it is a subring."
+        },
+        "dependencies": "The target uses Mathlib structures and witness equations. The paper locates the equivalence of its two formulations at Problem 2.9 and uses Proposition 2.6(4) to pass from addition closure to the subring condition in Theorem 2.16.",
+        "domains": "Type u with CommRing and Submonoid of the same ring captures the ambient setting. The witnesses and both summands range over R with membership in S imposed on the designated multiplier or product.",
+        "evidence": {
+          "audit_sha256": "753e54fd14df7c96c51b1b0b5f05b91efae00e6cff911484097cd13cc3bdaaa1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "985699f6413f294b2717cdf6b74c147448df7189c8d866ae5c6ed87c11384a1e"
+        },
+        "nonvacuity": "Every S contains one, which is itself S-invertible and regular. The integer example at S equal to the singleton containing one makes the two equivalent conditions false, while a field with the same choice makes them true.",
+        "preparer": "site-publication-94c7c335f649d8bcc074e2cf01fca2ea89759698",
+        "reviewer": "site-review-cDmGZ7quSH1boaak9S_ORbGb9Z9WaIv91iZYrfMyKoc",
+        "source_sha256": "a5885cc4c2746404e94ca11ff4b11b36976a185d2ec00882e2c1c2dc928e0c31",
+        "target_digest": "1d6f89d1230f9f879793150f9d65b366054a49867c5a186a6314355b0303bd5c"
+      },
       "source": {
         "authors": [
           "Driss Bennis",
@@ -37,7 +61,7 @@
         "revision": "94c7c335f649d8bcc074e2cf01fca2ea89759698",
         "sha256": "a5885cc4c2746404e94ca11ff4b11b36976a185d2ec00882e2c1c2dc928e0c31"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1d6f89d1230f9f879793150f9d65b366054a49867c5a186a6314355b0303bd5c"
     }
   }
